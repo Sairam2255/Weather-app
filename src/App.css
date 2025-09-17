@@ -1,0 +1,187 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Backgrounds based on weather */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease-in-out;
+}
+
+.app.sunny {
+  background: linear-gradient(to bottom, #fceabb, #f8b500);
+}
+
+.app.cloudy {
+  background: linear-gradient(to bottom, #d7d2cc, #304352);
+}
+
+.app.rainy {
+  background: linear-gradient(to bottom, #4b79a1, #283e51);
+}
+
+.app.snowy {
+  background: linear-gradient(to bottom, #e6dada, #274046);
+}
+
+/* Card container */
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 1s ease-in-out;
+  color: #fff;
+}
+
+/* Title */
+.container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  animation: slideDown 0.8s ease;
+}
+
+/* Search bar */
+.search {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.search input {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 12px;
+  width: 70%;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.search input:focus {
+  box-shadow: 0 0 8px #fff;
+}
+
+.search button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.search button:hover {
+  background: #f1f1f1;
+  transform: scale(1.05);
+}
+
+/* Weather card */
+.weather-card {
+  margin-top: 1rem;
+  animation: fadeUp 1s ease;
+}
+
+.weather-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.weather-card img {
+  width: 100px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.temp {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+/* Error */
+.error {
+  margin-top: 1rem;
+  color: #ffdddd;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* 📱 Mobile responsiveness */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .container h1 {
+    font-size: 1.5rem;
+  }
+
+  .temp {
+    font-size: 2rem;
+  }
+
+  .search input {
+    width: 65%;
+    font-size: 0.9rem;
+  }
+
+  .search button {
+    font-size: 0.9rem;
+  }
+}
